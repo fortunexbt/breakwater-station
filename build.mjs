@@ -145,7 +145,9 @@ const page = read('src/index.html', 'utf8')
   .replace('<!--SOCIAL-->', () => {
     if (!hosted) return ''
     const origin = new URL(process.env.SITE_URL || 'https://breakwater-station.vercel.app/').origin
-    return `<meta property="og:type" content="website">
+    const revision = process.env.VERCEL_GIT_COMMIT_SHA
+    const stamp = /^[a-f0-9]{40}$/.test(revision) ? `<meta name="revision" content="${revision}">\n` : ''
+    return `${stamp}<meta property="og:type" content="website">
 <meta property="og:title" content="Half Life 3">
 <meta property="og:description" content="The ocean has stopped. Can you cross Breakwater Station before the tide returns? Play in your browser.">
 <meta property="og:url" content="${origin}/">

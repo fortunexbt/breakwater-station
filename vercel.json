@@ -1,6 +1,7 @@
 {
   "framework": null,
-  "buildCommand": "npm run build:web",
+  "git": { "deploymentEnabled": true },
+  "buildCommand": "npm run check && npm run build:web",
   "installCommand": "npm ci",
   "outputDirectory": "dist/site/public",
   "headers": [

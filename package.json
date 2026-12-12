@@ -1,8 +1,12 @@
 {
   "name": "breakwater",
   "version": "0.1.0-beta.1",
+  "engines": { "node": "24.x" },
   "scripts": {
-    "test": "node tests/quality.mjs && node tests/pad.mjs && node tests/fracture.mjs && node tests/play.mjs",
+    "test": "npm run test:core && node tests/play.mjs",
+    "test:core": "node tests/quality.mjs && node tests/pad.mjs && node tests/fracture.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test:core",
+    "test:deployment": "node tests/deployment.mjs",
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint src tests build.mjs",

@@ -72,6 +72,12 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/site/public
 
 Open [localhost:4173](http://127.0.0.1:4173/). Run `npm run build` for the single-file edition at `dist/Half Life 3.html`.
 
+### Automatic deployment
+
+Vercel builds pushes to `main` for [production](https://breakwater-station.vercel.app/). Other branches get preview deployments. The build runs type checking, lint, device selection, input and fracture tests before publishing the web files. Only `dist/site/public` goes live.
+
+After Vercel reports **Ready**, run `npm run test:deployment -- "$(git rev-parse HEAD)"` from the deployed commit. It checks the public HTML revision, cover, cache headers and the contents of every hashed game asset. The [Git configuration](https://vercel.com/docs/project-configuration/git-configuration) lives in [vercel.json](vercel.json).
+
 <details>
 <summary><strong>Run the checks</strong></summary>
 

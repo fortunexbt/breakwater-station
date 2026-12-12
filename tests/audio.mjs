@@ -38,6 +38,38 @@ try {
   await page.keyboard.press('m')
   await audible()
 
+  await page.keyboard.press('p')
+  await page.waitForFunction(({ audio }) => audio.ctx.state === 'suspended', lab)
+  const pausedTime = await lab.evaluate(({ audio }) => audio.ctx.currentTime)
+  await page.getByRole('button', { name: 'Settings', exact: true }).click()
+  await page.locator('#openMixer').click()
+  await page.locator('#sample').click()
+  const sample = await page.waitForFunction(({ audio }) => audio.sample, lab)
+  await page.waitForFunction(
+    (mix) =>
+      mix.ctx.state === 'running' &&
+      mix.beds.get('surf')?.level.gain.value > 0.01 &&
+      mix.beds.get('horizon')?.level.gain.value > 0.01 &&
+      mix.radio?.source.buffer.duration > 1,
+    sample,
+  )
+  await page.locator('#effects').fill('0.4')
+  await page.locator('#night').check()
+  await page.waitForFunction(
+    (mix) => Math.abs(mix.buses.effects.gain.value - 0.4) < 0.001 && mix.glue.threshold.value === -24,
+    sample,
+  )
+  await page.locator('#effects').fill('1')
+  await page.locator('#night').uncheck()
+  await page.locator('#mixer .back').click()
+  await page.waitForFunction((mix) => mix.ctx.state === 'closed', sample)
+  assert.equal(await lab.evaluate(({ audio }) => audio.ctx.currentTime), pausedTime)
+  assert.equal(await lab.evaluate(({ audio }) => !!audio.sample), false)
+  await page.locator('#settings .back').click()
+  await page.getByRole('button', { name: 'Resume', exact: true }).click()
+  await audible()
+  console.log('Live sample responded to effects and Night mode, released audio and preserved paused time')
+
   const decoded = await lab.evaluate(({ audio }) => {
     audio.pause()
     for (const [name, buffer] of audio.bank) {

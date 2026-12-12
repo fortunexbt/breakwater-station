@@ -345,6 +345,38 @@ section .back {
   color: var(--fire);
   margin-top: 3vh;
 }
+.mixActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#sample {
+  color: var(--ice);
+  font: 500 clamp(11px, 0.96vw, 16px) var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#sample:enabled::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.85em;
+  margin-right: 0.7em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#sample[aria-pressed="true"]::before {
+  clip-path: none;
+  height: 0.75em;
+}
+#sample:disabled {
+  opacity: 0.64;
+  cursor: default;
+}
+#sample:enabled:hover,
+#sample[aria-pressed="true"] {
+  color: var(--fire);
+}
 section p {
   font-size: 0.94em;
 }

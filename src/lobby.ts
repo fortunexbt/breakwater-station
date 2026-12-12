@@ -43,6 +43,8 @@ function createLobby() {
   settings.quality = choice(settings.quality)
   if (!Number.isFinite(settings.sens)) settings.sens = 1
   const audio = new Soundscape()
+  const sample = $('sample') as HTMLButtonElement
+  let stopSample: (() => void) | undefined
   const progress = $('progress') as HTMLProgressElement
   const quality = $('quality') as HTMLSelectElement
   const menu = $('menu'),
@@ -54,6 +56,30 @@ function createLobby() {
   let current = 'home',
     busy = true,
     failed = false
+  function sampleState() {
+    sample.disabled = !settings.sound || !audio.available
+    sample.setAttribute('aria-pressed', String(!!stopSample))
+    sample.textContent = !settings.sound
+      ? 'Sound off'
+      : !audio.available
+        ? busy
+          ? 'Preparing sound'
+          : 'Sound unavailable'
+        : stopSample
+          ? 'Stop sample'
+          : 'Play sample'
+  }
+  sample.onclick = () => {
+    if (stopSample) return stopSample()
+    stopSample = audio.playSample(() => {
+      stopSample = undefined
+      sampleState()
+    })
+    sampleState()
+    if (!stopSample) sample.textContent = 'Sound unavailable'
+  }
+  window.addEventListener('blur', () => stopSample?.())
+  window.addEventListener('pagehide', () => stopSample?.())
   let session: Session | undefined
   let queued: { button: HTMLButtonElement; name: string; data?: Save } | undefined
   function cancel() {
@@ -76,6 +102,7 @@ function createLobby() {
     busy = true
     cancel()
     console.error(error)
+    stopSample?.()
     audio.pause()
     menu.hidden = true
     $('hud').hidden = true
@@ -92,6 +119,7 @@ function createLobby() {
     $('retry').onclick = () => location.reload()
   }
   function panel(name = 'home') {
+    stopSample?.()
     cancel()
     current = name
     for (const el of document.querySelectorAll<HTMLElement>('#menu > section, #home')) {
@@ -180,6 +208,7 @@ function createLobby() {
   const faders = ['master', 'effects', 'ambient', 'music', 'voice'] as const
   function configure() {
     audio.configure(settings)
+    sampleState()
     session?.configure()
     for (const name of ['motion', 'sound', 'night'] as const)
       ($(name) as HTMLInputElement).checked = settings[name]
@@ -236,7 +265,10 @@ function createLobby() {
         buttons[(i + buttons.length + (k === 'ArrowDown' ? 1 : -1)) % buttons.length]?.focus()
     }
   })
-  document.addEventListener('visibilitychange', drain)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopSample?.()
+    else drain()
+  })
   document.documentElement.classList.toggle('touch', matchMedia('(pointer:coarse)').matches)
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault()
@@ -283,6 +315,7 @@ function createLobby() {
     reveal() {
       if (failed) return
       busy = false
+      sampleState()
       quality.removeAttribute('aria-busy')
       loader.hidden = true
       const plate = document.getElementById('plate')

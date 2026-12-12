@@ -407,6 +407,7 @@ class Mix {
 export class Soundscape {
   private bank = new Map<string, AudioBuffer>()
   private mix?: Mix
+  private sample?: Mix
   private ctx?: AudioContext
   private settings?: Settings
   private active = false
@@ -416,7 +417,13 @@ export class Soundscape {
     const manifest: Record<string, string> = JSON.parse(required(element.textContent))
     element.remove()
     if (!window.AudioContext || !window.OfflineAudioContext) return
-    const decoder = new OfflineAudioContext(2, 1, mobile ? 32000 : 44100)
+    let decoder: OfflineAudioContext
+    try {
+      decoder = new OfflineAudioContext(2, 1, mobile ? 32000 : 44100)
+    } catch {
+      console.warn('Sound unavailable: decoder')
+      return
+    }
     const list = Object.keys(manifest)
     let completed = 0,
       cursor = 0
@@ -440,6 +447,59 @@ export class Soundscape {
       }
     }
     await Promise.all(Array.from({ length: mobile ? 2 : 4 }, worker))
+  }
+  get available() {
+    return this.bank.size > 0
+  }
+  playSample(done: () => void) {
+    if (!this.settings?.sound || !this.available || this.sample) return
+    // Keep a paused game frozen at the exact position in the score and radio dialogue.
+    let ctx: AudioContext
+    try {
+      ctx = new AudioContext({ latencyHint: 'interactive' })
+    } catch {
+      return
+    }
+    const mix = new Mix(ctx, this.bank)
+    this.sample = mix
+    mix.start(true)
+    mix.configure(this.settings)
+    const start = ctx.currentTime
+    const cues: [number, () => void][] = [
+      [0.8, () => mix.transmission('deck')],
+      [3.7, () => mix.play('step')],
+      [4.1, () => mix.play('step')],
+      [4.6, () => mix.play('grab')],
+      [6, () => mix.play('throw')],
+      [6.4, () => mix.play('clank', 0, { x: 4, z: -4 })],
+      [7.6, () => mix.play('surge')],
+      [7.8, () => mix.play('collapse', 0, { x: -3, z: -6 })],
+      [10.5, () => mix.play('step')],
+      [10.9, () => mix.play('step')],
+      [11.4, () => mix.play('pulse')],
+      [11.6, () => mix.play('glass', 0, { x: 3, z: -5 })],
+      [13, () => mix.play('rewind')],
+    ]
+    const ear = { x: 0, z: 0 }
+    let next = 0
+    const stop = () => {
+      if (this.sample !== mix) return
+      this.sample = undefined
+      clearInterval(timer)
+      clearTimeout(limit)
+      mix.pause()
+      window.setTimeout(() => void ctx.close().catch(() => {}), 100)
+      done()
+    }
+    const timer = window.setInterval(() => {
+      const t = ctx.currentTime - start
+      if (t >= 15) return stop()
+      mix.update(t, clamp((t - 8.5) / 1.65), t > 10 ? 1 : 0, t >= 4.6 && t < 6, ear, 0, 0)
+      while (next < cues.length && cues[next][0] <= t) cues[next++][1]()
+    }, 40)
+    const limit = window.setTimeout(stop, 17000)
+    void ctx.resume().catch(stop)
+    return stop
   }
   prime() {
     if (!window.AudioContext) return
@@ -472,6 +532,7 @@ export class Soundscape {
     this.settings = settings
     if (this.active && settings.sound) this.start()
     this.mix?.configure(settings)
+    this.sample?.configure(settings)
   }
   play(cue: string, pan = 0) {
     if (this.active && this.settings?.sound) this.mix?.play(cue, pan)

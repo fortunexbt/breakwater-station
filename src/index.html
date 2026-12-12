@@ -86,7 +86,10 @@
     <label>Radio <input type="range" min="0" max="1" step="0.05" id="voice"></label>
     <label>Night mode <input type="checkbox" id="night"></label>
     <p>Night mode brings loud impacts and quiet details closer in volume.</p>
-    <button type="button" class="back">Back</button>
+    <div class="mixActions">
+      <button type="button" class="back">Back</button>
+      <button type="button" id="sample" disabled aria-pressed="false">Play sample</button>
+    </div>
   </section>
   <section id="credits" hidden>
     <small>PRODUCTION NOTES</small>

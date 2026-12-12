@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Half Life 3</title>
+<meta name="description" content="The ocean has stopped. Cross Breakwater Station, bend gravity, shatter walls and decide the fate of a stranded crew. Play in your browser.">
+<meta name="theme-color" content="#050d12">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23050d12'/%3E%3Cg fill='none' stroke='%23ff893f' stroke-width='3.9'%3E%3Ccircle cx='32' cy='32' r='21'/%3E%3Cpath d='M4 47L60 15M20 47L46 32'/%3E%3C/g%3E%3C/svg%3E">
+<!--SOCIAL-->
+<style>/*STYLES*/</style>
+</head>
+<body>
+<canvas aria-label="Half Life 3 game"></canvas>
+<picture id="plate"><source media="(max-aspect-ratio: 4/5)" srcset="__NARROW__"><img fetchpriority="high" src="__WIDE__" alt=""></picture>
+<div id="load"><div class="loadingInfo">
+<div class="sigil"></div><span id="loadtext" role="status">Acquiring signal</span><strong id="percent"></strong>
+<progress id="progress" max="1" aria-labelledby="loadtext"></progress>
+<button type="button" id="retry" hidden>Try again</button>
+<noscript>This game needs JavaScript and WebGL 2.</noscript>
+</div></div>
+<main id="menu" hidden>
+  <div id="home">
+    <h1 id="title">HALF LIFE <b>3</b></h1>
+    <p id="caption" hidden></p>
+    <nav id="choices"></nav>
+    <div id="shareArea" hidden><button type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg><span aria-live="polite">Share</span></button><input id="link" hidden readonly aria-label="Game link"></div>
+  </div>
+  <section id="manual" hidden>
+    <small>FIELD MANUAL &nbsp; / &nbsp; TIDE 07</small>
+    <h2>Controls</h2>
+    <dl class="keyboardGuide">
+      <dt>Move &nbsp; / &nbsp; Sprint &nbsp; / &nbsp; Jump</dt><dd>W A S D &nbsp; / &nbsp; Shift &nbsp; / &nbsp; Space</dd>
+      <dt>Look around</dt><dd>Mouse &nbsp; / &nbsp; Arrows</dd>
+      <dt>Grab, drop or interact</dt><dd>E &nbsp; / &nbsp; Right click</dd>
+      <dt>Pulse or throw</dt><dd>Left click &nbsp; / &nbsp; F</dd>
+      <dt>Surge at full charge</dt><dd>G</dd>
+      <dt>Rewind suit</dt><dd>T</dd>
+      <dt>Recall a lost cell</dt><dd>R</dd>
+      <dt>Focus</dt><dd>Hold Q</dd>
+      <dt>Performance display</dt><dd>V</dd>
+      <dt>Pause &nbsp; / &nbsp; Sound</dt><dd>Esc or P &nbsp; / &nbsp; M</dd>
+    </dl>
+    <dl class="touchGuide">
+      <dt>Move &nbsp; / &nbsp; Sprint</dt><dd>Drag left side &nbsp; / &nbsp; Drag further</dd>
+      <dt>Look around</dt><dd>Swipe right side</dd>
+      <dt>Pick up &nbsp; / &nbsp; Let go</dt><dd>Pull &nbsp; / &nbsp; Drop</dd>
+      <dt>Pulse or throw</dt><dd>Hold and drag Pulse to aim</dd>
+      <dt>Jump &nbsp; / &nbsp; Zoom</dt><dd>Jump &nbsp; / &nbsp; Tap Focus</dd>
+      <dt>Break walls &nbsp; / &nbsp; Recover</dt><dd>Surge &nbsp; / &nbsp; Rewind</dd>
+      <dt>Retrieve a lost cell</dt><dd>Recall</dd>
+    </dl>
+    <dl class="padGuide">
+      <dt>Move &nbsp; / &nbsp; Sprint</dt><dd>Left stick &nbsp; / &nbsp; Click stick</dd>
+      <dt>Look around &nbsp; / &nbsp; Jump</dt><dd>Right stick &nbsp; / &nbsp; A</dd>
+      <dt>Grab, drop or interact</dt><dd>X</dd>
+      <dt>Pulse or throw &nbsp; / &nbsp; Focus</dt><dd>RT &nbsp; / &nbsp; LT</dd>
+      <dt>Surge &nbsp; / &nbsp; Rewind</dt><dd>RB &nbsp; / &nbsp; LB</dd>
+      <dt>Recall a lost cell</dt><dd>Y</dd>
+      <dt>Pause &nbsp; / &nbsp; Resume</dt><dd>Start</dd>
+      <dt>Navigate &nbsp; / &nbsp; Select &nbsp; / &nbsp; Back</dt><dd>D-pad &nbsp; / &nbsp; A &nbsp; / &nbsp; B</dd>
+    </dl>
+    <p>Carry cells to sockets or throw cargo at drones. Surge at full charge to shatter crates, glass and cracked walls. Pulse an offshore rig to bring it down.</p>
+    <p>Hold Pulse for repeated bursts. Rewind restores up to four seconds of movement, health and charge. The rest of the world keeps moving.</p>
+    <button type="button" class="back">Back</button>
+  </section>
+  <section id="settings" hidden>
+   <small>CONFIGURATION</small>
+   <h2>Settings</h2>
+   <label>Look sensitivity <input type="range" min="0.35" max="2.5" step="0.05" id="sens"></label>
+   <label>Graphics <select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="max">MAX</option><option value="standard">High</option><option value="lite">Performance</option></select></label>
+   <p id="qualityNote" role="status"></p>
+   <label>Camera motion <input id="motion" type="checkbox"></label>
+   <label>Sound <input type="checkbox" id="sound"></label>
+   <div class="mixLine">Audio mix <button type="button" id="openMixer">Adjust</button></div>
+   <label id="fullscreen">Fullscreen <button type="button" id="full">Toggle</button></label>
+   <button type="button" class="back">Back</button>
+  </section>
+  <section id="mixer" hidden>
+    <small>SOUND &nbsp; / &nbsp; MIX</small>
+    <h2>Audio mix</h2>
+    <label>Master <input type="range" min="0" max="1" step="0.05" id="master"></label>
+    <label>Effects <input type="range" min="0" max="1" step="0.05" id="effects"></label>
+    <label>Environment <input type="range" min="0" max="1" step="0.05" id="ambient"></label>
+    <label>Music <input type="range" min="0" max="1" step="0.05" id="music"></label>
+    <label>Radio <input type="range" min="0" max="1" step="0.05" id="voice"></label>
+    <label>Night mode <input type="checkbox" id="night"></label>
+    <p>Night mode brings loud impacts and quiet details closer in volume.</p>
+    <button type="button" class="back">Back</button>
+  </section>
+  <section id="credits" hidden>
+    <small>PRODUCTION NOTES</small>
+    <h2>Credits</h2>
+    <p>Rendered with Three.js. Rigid body simulation by Rapier. Station geometry, ocean, atmospheric effects, machines and instrumentation are generated in the browser.</p>
+    <p>CC0 surface scans from Poly Haven by Amal Kumar, Rob Tuytel, Dimitrios Savva, Charlotte Baglioni and Dario Barresi.</p>
+    <p>The tide repeats every 83 seconds. The score follows it, with recorded strings, horn, harp and piano from Versilian Studios. The sea, wind, machinery and impacts use field recordings. Radio dialogue uses original scripts and synthetic voices. View licenses for full credits.</p>
+    <p>Barlow and Barlow Condensed by Jeremy Tribby. IBM Plex Mono by IBM. Font licenses and engine notices are embedded in this file.</p>
+    <button type="button" id="licenseButton">View licenses</button>
+    <button type="button" class="back">Back</button>
+  </section>
+  <section id="licenses" hidden><pre><!--LICENSES--></pre><button type="button" class="back">Back</button></section>
+  <footer><span class="sigil"></span><span>BREAKWATER STATION</span><i></i><span>61° 07′ N &nbsp; 03° 18′ E</span></footer>
+</main>
+<div id="hud" hidden>
+  <div id="telemetry">
+    <div id="mission"><small id="zone"></small><div id="task"></div></div>
+    <div id="suit"><small id="surge"><kbd id="surgeKey">G</kbd> SURGE</small><small id="rewind"><kbd id="rewindKey">T</kbd> <span id="timer">REWIND</span></small><small>SUIT</small><span id="hp">100</span><div id="meter"><div></div></div></div>
+  </div>
+  <div id="corner"></div><div id="stats" hidden></div>
+  <div id="reticle"><i></i><i></i><i></i><i></i></div>
+  <div id="action"></div>
+  <div id="radio"><small></small><span></span></div>
+
+  <div id="boss"><small>THE CONDUCTOR</small><div><i></i></div></div>
+  <div id="marker"><i></i><span></span></div>
+  <div id="notice"></div>
+</div>
+<div id="fade"></div>
+<script id="sounds" type="application/json">"__SOUNDS__"</script>
+<script id="maps" type="application/json">"__MAPS__"</script>
+<script>/*BUNDLE*/</script>
+</body></html>

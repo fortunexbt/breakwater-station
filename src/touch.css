@@ -1,0 +1,226 @@
+canvas,
+#touchControls {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#touchControls {
+  --unit: clamp(44px, 13.25vmin, 60px);
+  --edge: clamp(8px, 2.4vmin, 16px);
+  --left: calc(env(safe-area-inset-left, 0px) + var(--edge));
+  --right: calc(env(safe-area-inset-right, 0px) + var(--edge));
+  --bottom: calc(env(safe-area-inset-bottom, 0px) + var(--edge));
+  --legend: 700 clamp(10px, 2.7vmin, 12px) / 1 f0, sans-serif;
+  inset: 0;
+  pointer-events: auto;
+  overflow: hidden;
+}
+html:not(.touch) #touchControls,
+html.pad #touchControls,
+#touchControls button[hidden] {
+  display: none;
+}
+#touchMove,
+#touchLook {
+  position: absolute;
+  inset: 0 55% 0 0;
+}
+#touchLook {
+  inset: 0 0 0 45%;
+}
+#touchControls svg {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#touchControls button {
+  --key: var(--ivory);
+  position: absolute;
+  bottom: var(--bottom);
+  right: var(--right);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: var(--unit);
+  height: var(--unit);
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px #05131e54,
+    0 1px 5px #0004;
+  background: #04141fb8;
+  color: var(--key);
+  font: var(--legend);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  transform: scale(1);
+  transition: transform 110ms ease-out;
+}
+#touchControls button > * {
+  pointer-events: none;
+}
+#touchControls [data-action="pause"] {
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  bottom: auto;
+  width: 44px;
+  height: 44px;
+  border-color: #fff6;
+  background: #03151f8c;
+}
+#touchControls [data-action="pause"] svg {
+  stroke-width: 4;
+  stroke-linecap: square;
+}
+#touchControls [data-action="pause"] span {
+  display: none;
+}
+#touchControls [data-action="recall"] {
+  right: auto;
+  left: calc(var(--left) + var(--unit) * 0.1);
+}
+#touchControls [data-action="rewind"] {
+  --key: var(--ice);
+  right: auto;
+  left: calc(var(--left) + var(--unit) * 1.42);
+}
+#touchControls [data-action="pulse"] {
+  --key: var(--ice);
+  right: calc(var(--right) + var(--unit) * 1.14);
+  bottom: calc(var(--bottom) + var(--unit) * 1.135);
+  width: calc(var(--unit) * 1.4);
+  height: calc(var(--unit) * 1.4);
+  border-color: currentColor;
+  box-shadow:
+    0 0 0 2px #04282b6e,
+    0 0 0 3px #96fff883,
+    inset 0 0 18px #42ebda30;
+  background: #06242dcc;
+  font-size: clamp(11px, 3.2vmin, 14px);
+  letter-spacing: 0.085em;
+}
+#touchControls [data-action="jump"] {
+  bottom: calc(var(--bottom) + var(--unit) * 0.33);
+}
+#touchControls [data-action="use"] {
+  bottom: calc(var(--bottom) + var(--unit) * 2.04);
+}
+#touchControls [data-action="use"].ready {
+  --key: var(--ice);
+  border-color: currentColor;
+  box-shadow:
+    inset 0 0 12px #42ebda47,
+    0 0 0 2px #04282b6e,
+    0 0 0 3px #96fff883;
+}
+#touchControls [data-action="focus"] {
+  --key: var(--ice);
+  right: calc(var(--right) + var(--unit) * 1.72);
+}
+#touchControls [data-action="surge"] {
+  --key: #ffa465;
+  right: calc(var(--right) + var(--unit) * 1.72);
+  bottom: calc(var(--bottom) + var(--unit) * 2.68);
+  border-color: var(--fire);
+}
+#touchControls button.charging {
+  border-color: #fff5;
+  color: #e0e4e6;
+}
+#touchControls button.charging svg {
+  opacity: 0.55;
+}
+#touchControls [data-action="surge"].charging::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(var(--fire) var(--charge), transparent var(--charge));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 1px));
+}
+#touchControls button.held,
+#touchControls button[aria-pressed="true"] {
+  background: var(--key);
+  color: #051d25;
+  border-color: white;
+  box-shadow: 0 0 0 2px #0518249e;
+}
+#touchControls button.held {
+  transform: scale(0.94);
+  transition: none;
+}
+#touchStick {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  width: calc(var(--unit) * 2.12);
+  height: calc(var(--unit) * 2.12);
+  left: calc(var(--left) + var(--unit) * 0.2);
+  bottom: calc(var(--bottom) + var(--unit) * 1.28);
+  border-radius: 50%;
+  color: #fff7e7b0;
+  background: #04141f66;
+  border: 1px solid #fff8;
+  box-shadow:
+    inset 0 0 0 4px #05131e29,
+    0 1px 4px #0003;
+}
+#touchControls #touchStick svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+#touchStick i {
+  display: grid;
+  place-items: center;
+  width: 39%;
+  height: 39%;
+  border-radius: 50%;
+  color: var(--ivory);
+  border: 1px solid currentColor;
+  background: #071924ad;
+  box-shadow:
+    inset 0 0 9px #fff3,
+    0 2px 6px #0003;
+  font: var(--legend);
+  letter-spacing: 0.05em;
+  transition: transform 95ms ease-out;
+}
+#touchStick i::before {
+  content: "MOVE";
+}
+#touchStick.tracking {
+  top: clamp(
+    0px,
+    calc(var(--origin-y) - var(--unit) * 1.06),
+    calc(100% - var(--bottom) - var(--unit) * 3.31)
+  );
+  left: clamp(0px, calc(var(--origin-x) - var(--unit) * 1.06), calc(100% - var(--unit) * 2.12));
+  bottom: auto;
+  color: var(--ivory);
+}
+#touchStick.tracking i {
+  transition: none;
+}
+#touchStick.running,
+#touchStick.running i {
+  color: var(--ice);
+  border-color: currentColor;
+  box-shadow: inset 0 0 16px #42ebda4f;
+}
+#touchStick.running i::before {
+  content: "RUN";
+}
+@media (prefers-reduced-motion: reduce) {
+  #touchControls button,
+  #touchStick i {
+    transition: none;
+  }
+}

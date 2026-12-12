@@ -2,7 +2,8 @@
 
 <p align="center">
   <strong><a href="https://breakwater-station.vercel.app/">PLAY IN YOUR BROWSER</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/fortunexbt/breakwater-station/releases">Public beta</a>
+  &nbsp; · &nbsp; <a href="https://github.com/fortunexbt/breakwater-station/releases/tag/v0.1.0-beta.1">Public beta</a>
+  &nbsp; · &nbsp; <a href="https://github.com/fortunexbt/breakwater-station/releases/download/v0.1.0-beta.1/Breakwater.mp4">Trailer</a>
   &nbsp; · &nbsp; <a href="#controls">Controls</a>
   &nbsp; · &nbsp; <a href="docs/MASTERPLAN.md">Masterplan</a>
   &nbsp; · &nbsp; <a href="docs/CREDITS.md">Credits</a>
@@ -19,11 +20,29 @@ Carry a power cell through the storm. Pull a drum out of a stack and send it thr
 
 **Four connected sectors. Three lost recordings. Two endings.** The launch is still out there.
 
+<p align="center">
+  <a href="https://github.com/fortunexbt/breakwater-station/releases/download/v0.1.0-beta.1/Breakwater.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/breach.jpg">
+      <img width="100%" src="docs/media/breach.webp" alt="A cell flies through cargo, the concrete wall fractures and the player enters the turbine hall. Download the gameplay trailer.">
+    </picture>
+  </a>
+  <br>
+  <sub>Captured in engine · <a href="https://github.com/fortunexbt/breakwater-station/releases/download/v0.1.0-beta.1/Breakwater.mp4">Watch the 24-second trailer with sound</a></sub>
+</p>
+
+The public beta is the complete Breakwater prologue. The [campaign masterplan](docs/MASTERPLAN.md) takes the two endings out into a flooded North Sea, with 12 more chapters and a 12-hour main story as the design target.
+
+<details>
+<summary><strong>Four frames from the station</strong></summary>
+
 | [![Pulling a blue power cell from its cradle](docs/media/tether.jpg)](docs/media/tether.jpg) | [![Concrete exploding out of the side of the airlock](docs/media/breach.jpg)](docs/media/breach.jpg) |
 | :--- | :--- |
 | **01 / Pull** · Feel the weight settle on the tether. | **02 / Breach** · Make a doorway in the concrete. |
 | [![A pulse connects with a drone over the turbine hall](docs/media/spark.jpg)](docs/media/spark.jpg) | [![The burning rings of the array above the North Sea](docs/media/array.jpg)](docs/media/array.jpg) |
 | **03 / Survive** · Keep moving between the turbines. | **04 / Decide** · The sea is waiting for an answer. |
+
+</details>
 
 ## First minute
 
@@ -31,7 +50,7 @@ Carry a power cell through the storm. Pull a drum out of a stack and send it thr
 
 Aim at the blue cell, pull it close and take it to the lit socket beside the airlock. Or look left for the cracks in the concrete marked **01** and use **Surge** at full charge. The 83 seconds are part of the story. Take your time.
 
-Prefer to play offline? Download the offline ZIP from the [pre-release](https://github.com/fortunexbt/breakwater-station/releases), extract it and open **Half Life 3.html** in a desktop browser. The file contains the entire game.
+Prefer to play offline? [Download the offline ZIP](https://github.com/fortunexbt/breakwater-station/releases/download/v0.1.0-beta.1/Half-Life-3-Offline.zip), extract it and open **Half Life 3.html** in a desktop browser. The file contains the entire beta.
 
 ## Controls
 
@@ -56,7 +75,7 @@ Hold Pulse to repeat. If the browser declines mouse capture, drag to look. **M**
 
 - **Picture** · Wet steel reflects an eclipsed sun. The WebGL 2 renderer combines a procedural sea and sky, physically based surfaces, contact shadows, sun shafts and temporal filtering. Auto selects a device profile and adjusts render resolution. MAX adds fine spray, sea mist, eclipse plasma and deeper reflections.
 - **Weight** · Rapier advances rigid bodies at 120 Hz. Cracked panels, crates and glazing split into convex fragments around the impact. Offshore cranes collapse in sections. The floor, puzzle devices and mission cells remain recoverable.
-- **Sound** · Waves, wind, strained metal and footsteps come from recordings. An 83-second orchestral cue follows the tide. Ten radio calls and archive entries use original scripts and synthetic voices. **Settings → Audio mix** separates effects, environment, music and radio, with Night mode for quieter listening.
+- **Sound** · Waves, wind, strained metal and footsteps come from recordings. An 83-second orchestral cue follows the tide. Ten radio calls and archive entries use original scripts and synthetic voices. Choose **Settings → Audio mix → Play sample** to balance effects, environment, music and radio. Try Night mode for quieter listening.
 
 Auto targets 60 FPS. Actual performance depends on the device, browser, resolution and load. **Settings → Graphics** also offers Performance, High and MAX on supported hardware. Disable Camera motion for a steadier view.
 

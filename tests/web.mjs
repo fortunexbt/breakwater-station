@@ -156,6 +156,29 @@ try {
   await page.locator('#settings').waitFor()
   await capture('settings')
   assert.equal(await page.locator('#quality').inputValue(), 'auto')
+  await click(page.locator('#openMixer'))
+  await page.locator('#mixer').waitFor()
+  await capture('mixer')
+  const night = page.locator('#night')
+  await click(night)
+  assert.ok(await night.isChecked())
+  for (const name of ['master', 'effects', 'ambient', 'music', 'voice']) {
+    const fader = page.locator(`#${name}`)
+    const initial = await fader.inputValue()
+    await fader.fill('0.45')
+    assert.equal(
+      await page.evaluate((key) => JSON.parse(localStorage.getItem('bw.settings'))[key], name),
+      0.45,
+    )
+    await fader.fill(initial)
+  }
+  await click(page.locator('#mixer .back'))
+  await click(page.locator('#openMixer'))
+  assert.ok(await night.isChecked())
+  await click(night)
+  assert.equal(await night.isChecked(), false)
+  await click(page.locator('#mixer .back'))
+  console.log(variant, 'mixer controls, Night mode and saved mix passed')
   if (variant === 'desktop') {
     const quality = page.locator('#quality')
     for (const selected of ['lite', 'standard', 'max', 'auto']) {

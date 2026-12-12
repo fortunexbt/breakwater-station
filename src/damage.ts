@@ -121,6 +121,8 @@ export function damageSystem(
       kind === 'metal' ? m.iron : kind === 'glass' ? glassEdge : core,
     )
     for (const { mesh, vertices } of pieces) {
+      // The slab fits tightly between four fixed faces. Give its hulls clearance to rotate.
+      if (b.breach) for (let i = 0; i < vertices.length; i++) vertices[i] *= 0.95
       const hull = R.ColliderDesc.convexHull(vertices)
       if (!hull) {
         mesh.geometry.dispose()
@@ -132,7 +134,7 @@ export function damageSystem(
       mesh.castShadow = false
       const point = mesh.position
       const delta = point.clone().sub(p)
-      const speed = kind === 'glass' ? 5 : kind === 'metal' ? 4 : 2.9
+      const speed = kind === 'glass' ? 5 : kind === 'metal' ? 4 : b.breach ? 2 : 2.9
       const power = speed / (0.55 + delta.length() * 0.68)
       velocity
         .copy(delta)
@@ -140,6 +142,8 @@ export function damageSystem(
         .multiplyScalar(power)
         .addScaledVector(dir, power * 0.85)
       velocity.y += power * 0.53
+      // Move the entire slab through the frame before the radial scatter can wedge its edges.
+      if (b.breach) velocity.z += dir.z > 0 ? 5 : -5
       const body = world.createRigidBody(
         R.RigidBodyDesc.dynamic()
           .setTranslation(point.x, point.y, point.z)

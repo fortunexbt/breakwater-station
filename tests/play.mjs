@@ -148,6 +148,19 @@ try {
     draw(0.016)
     check(g.damage.breached, 'surge breaches the concrete panel')
     wait(0.6)
+    // Walking only checks the intact wall collider. Check the visible debris at player height too.
+    const panel = breaks.find((b) => b.breach)
+    const rubble = panel.root.parent.children.filter((o) => o.material?.[0] === panel.surface)
+    const passage = panel.block.clone()
+    passage.min.x += 1
+    passage.max.x -= 1
+    passage.min.y = 1.2
+    passage.max.y = 1.8
+    const bounds = panel.block.clone()
+    check(
+      rubble.length > 0 && rubble.every((o) => !bounds.setFromObject(o).intersectsBox(passage)),
+      'concrete fragments clear the passage',
+    )
     walk(-3.8, -7.1)
     check(s.section === 1, 'enter hall through destroyed wall')
     g.reset(g.snapshot())
